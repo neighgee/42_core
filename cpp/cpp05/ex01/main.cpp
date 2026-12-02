@@ -21,7 +21,7 @@ int main()
 
 	Form contract2("Contract2", 25, 50);
 	std::cout << contract2 << std::endl;
-	corporateslave.signForm(contract);
+	corporateslave.signForm(contract2);
 	boss.signForm(contract2);
 	std::cout << contract2 << std::endl;
 
@@ -37,6 +37,22 @@ int main()
 	try
 	{
 		Form invalid("Too Low Form", 151, 50);
+	}
+	catch (const std::exception& e)
+	{
+		std::cout << "Exception caught: " << e.what() << std::endl;
+	}
+	try
+	{
+		Form invalid("Too Low Execution", 50, 151);
+	}
+	catch (const std::exception& e)
+	{
+		std::cout << "Exception caught: " << e.what() << std::endl;
+	}
+	try
+	{
+		Form invalid("Too High Execution", 50, 0);
 	}
 	catch (const std::exception& e)
 	{

@@ -40,7 +40,7 @@ class Bureaucrat //nexted class for exception classes, used to define their rs
         };
 
 		void signForm(AForm& form);
-		void executeForm(const AForm& form);
+		void executeForm(const AForm& form) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat);

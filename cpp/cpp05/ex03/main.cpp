@@ -6,7 +6,7 @@
 int main()
 {
 	std::cout << "\n---Intern Tests---" << std::endl;
-	std::srand(static_cast<unsigned int>(std::time(nullptr))); // Seed the random number generator
+	std::srand(static_cast<unsigned int>(std::time(0))); // Seed the random number generator
 	Intern intern;
 	Bureaucrat boss("Boss", 1);
 
@@ -25,7 +25,6 @@ int main()
 			AForm* form = intern.makeForm(forms[i], "Bender");
 			if (form)
 			{
-				std::cout << "Intern creates " << form->getName() << std::endl;
 				boss.signForm(*form);
 				boss.executeForm(*form);
 				delete form;
