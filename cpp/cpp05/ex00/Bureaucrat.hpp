@@ -5,7 +5,7 @@
 #include <string>
 #include <exception>
 
-class Bureaucrat
+class Bureaucrat //nexted class for exception classes, used to define their rs
 {
     private:
         //read only, const placement modifies the type to its left, only looks right if nothing on left
@@ -14,14 +14,14 @@ class Bureaucrat
 
     public:
         Bureaucrat();
-        Bureaucrat(std::string& name, int grade);
+        Bureaucrat(const std::string& name, int grade);
         Bureaucrat(const Bureaucrat& other);
         Bureaucrat& operator=(const Bureaucrat &other);
         ~Bureaucrat();
 
-        std::string& getName() const;
+        const std::string& getName() const;
         int getGrade() const;
-    
+
         void incrementGrade();
         void decrementGrade();
 

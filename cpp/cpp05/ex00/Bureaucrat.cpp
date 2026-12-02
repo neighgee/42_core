@@ -4,11 +4,11 @@ Bureaucrat::Bureaucrat() : _name("Default"), _grade(150)
 {
 }
 
-Bureaucrat::Bureaucrat(std::string& name, int grade) : _name(name), _grade(grade)
+Bureaucrat::Bureaucrat(const std::string& name, int grade) : _name(name), _grade(grade)
 {
     //throw exceptions from children of exception class
     if (grade < 1)
-        throw Bureaucrat::GradeTooHighException(); 
+        throw Bureaucrat::GradeTooHighException();
     if (grade > 150)
         throw Bureaucrat::GradeTooLowException();
 }
@@ -28,4 +28,45 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat &other)
 
 Bureaucrat::~Bureaucrat()
 {
+}
+
+const std::string& Bureaucrat::getName() const
+{
+	return (_name);
+}
+
+int Bureaucrat::getGrade() const
+{
+	return (_grade);
+}
+
+//1 is highest, 150 is lowest
+void Bureaucrat::incrementGrade()
+{
+	if (_grade <= 1)
+		throw Bureaucrat::GradeTooHighException();
+	_grade--;
+}
+
+void Bureaucrat::decrementGrade()
+{
+	if (_grade >= 150)
+		throw Bureaucrat::GradeTooLowException();
+	_grade++;
+}
+
+const char* Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return ("Grade cannot be higher than 1!!");
+}
+
+const char* Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("Grade cannot be lower than 150!!");
+}
+
+std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat)
+{
+	out << bureaucrat.getName() << ", bureaucrat grade " << bureaucrat.getGrade();
+	return out;
 }
