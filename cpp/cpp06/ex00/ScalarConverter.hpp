@@ -4,12 +4,13 @@
 #include <string>
 #include <iostream>
 #include <iomanip>
-#include <limits>
+#include <limits> //provide numeric limits for numerical data types
 #include <cstdlib>
-#include <cctype>
+#include <cctype> //classify & transform characters
 #include <cmath>
-#include <cfloat>
+#include <cfloat> //6-7 decimal digits for float and double
 #include <cerrno>
+#include <climits>
 
 
 class ScalarConverter
@@ -21,6 +22,6 @@ class ScalarConverter
 		virtual ~ScalarConverter();
 	public:
 		static void convert(const std::string& literal);
-}
+};
 
 #endif

@@ -1,9 +1,10 @@
-NAME = ex00
+NAME = convert
 
 CXX = c++
 FLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = 
+SRCS = main.cpp ScalarConverter.cpp
+HDRS = ScalarConverter.hpp
 
 OBJS = $(SRCS:.cpp=.o)
 
@@ -12,7 +13,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) $(FLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp
+%.o: %.cpp $(HDRS)
 	$(CXX) $(FLAGS) -c $< -o $@
 
 clean:
